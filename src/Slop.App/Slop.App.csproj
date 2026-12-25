@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>SLOP</AssemblyName>
+    <AssemblyTitle>SLOP</AssemblyTitle>
+    <Description>Self-hosted LLM Operations Panel</Description>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <StartupObject>Slop.App.Program</StartupObject>
+    <SatelliteResourceLanguages>ru</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4443.33" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(Configuration)' == 'Release'">
+    <!-- Compiler of the installer: only downloaded, not referenced. Used by build.ps1. -->
+    <PackageDownload Include="Tools.InnoSetup" Version="[7.1.1]" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Slop.Core\Slop.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="ui\**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
